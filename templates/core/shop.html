@@ -1,0 +1,148 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shop | TopClosetVault{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <span class="eyebrow">THE COLLECTION</span>
+    <h1>Shop Pre-Owned Luxury</h1>
+    <p>Discover timeless pieces for your wardrobe.</p>
+</section>
+
+<section class="section-space">
+    <div class="container">
+
+        <form method="get" class="shop-filter">
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-6">
+                    <label for="search" class="form-label">
+                        Search Collection
+                    </label>
+
+                    <input type="search"
+                           id="search"
+                           name="q"
+                           value="{{ query }}"
+                           class="form-control"
+                           placeholder="Search products">
+                </div>
+
+                <div class="col-md-4">
+                    <label for="category" class="form-label">
+                        Category
+                    </label>
+
+                    <select name="category" id="category"
+                            class="form-select">
+
+                        <option value="">All Categories</option>
+
+                        <option value="handbags"
+                            {% if selected_category == 'handbags' %}selected{% endif %}>
+                            Handbags
+                        </option>
+
+                        <option value="footwear"
+                            {% if selected_category == 'footwear' %}selected{% endif %}>
+                            Footwear
+                        </option>
+
+                        <option value="accessories"
+                            {% if selected_category == 'accessories' %}selected{% endif %}>
+                            Accessories
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit"
+                            class="primary-button w-100">
+                        Filter
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+        <div class="d-flex justify-content-between
+                    align-items-center my-4">
+
+            <p class="mb-0">
+                {{ products|length }} products found
+            </p>
+
+            <a href="{% url 'shop' %}" class="text-link">
+                Clear filters
+            </a>
+        </div>
+
+        <div class="row g-4">
+
+            {% for product in products %}
+
+            <div class="col-sm-6 col-lg-4">
+
+                <article class="product-card">
+
+                    <div class="product-image">
+                        <img src="{% static product.image %}"
+                             alt="{{ product.name }}"
+                             loading="lazy">
+
+                        <span class="product-tag">
+                            Pre-Owned
+                        </span>
+                    </div>
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            {{ product.category|title }}
+                        </span>
+
+                        <h4>{{ product.name }}</h4>
+
+                        <p class="product-condition">
+                            Condition: {{ product.condition }}
+                        </p>
+
+                        <p class="product-price">
+                            ₹{{ product.price }}
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center py-5">
+                <h3>No products found</h3>
+                <p>Try a different search or category.</p>
+
+                <a href="{% url 'shop' %}"
+                   class="primary-button">
+                    View All Products
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <p class="demo-note mt-5">
+            Preview collection — sample products and prices
+            for demonstration purposes.
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

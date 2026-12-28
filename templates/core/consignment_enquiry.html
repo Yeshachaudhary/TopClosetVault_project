@@ -1,0 +1,218 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Consignment Enquiry | TopClosetVault{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <span class="eyebrow">SELL WITH US</span>
+    <h1>Consignment Enquiry</h1>
+    <p>Tell us a little about the piece you would like to sell.</p>
+</section>
+
+<section class="section-space">
+    <div class="container">
+
+        <div class="row g-5">
+
+            <div class="col-lg-4">
+
+                <h2>Let's get started.</h2>
+
+                <p>
+                    Share the details of your designer item
+                    to begin the consignment process.
+                </p>
+
+                <div class="enquiry-guide">
+                    <h5>Before you submit</h5>
+
+                    <ul>
+                        <li>Provide the correct designer brand.</li>
+                        <li>Describe the item's current condition.</li>
+                        <li>Use clear photographs of the item.</li>
+                        <li>Mention any visible wear or damage.</li>
+                    </ul>
+                </div>
+
+                <a href="{% url 'consignment' %}"
+                   class="text-link">
+                    How Consignment Works
+                </a>
+
+            </div>
+
+            <div class="col-lg-8">
+
+                <div class="enquiry-form">
+
+                    <form class="preview-form">
+
+                        <h3>Your Details</h3>
+
+                        <div class="row g-3 mb-4">
+
+                            <div class="col-md-6">
+                                <label for="fullName"
+                                       class="form-label">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                       id="fullName"
+                                       name="full_name"
+                                       class="form-control"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="contactEmail"
+                                       class="form-label">
+                                    Email Address
+                                </label>
+
+                                <input type="email"
+                                       id="contactEmail"
+                                       name="email"
+                                       class="form-control"
+                                       required>
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h3>Item Details</h3>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label for="brand"
+                                       class="form-label">
+                                    Designer Brand
+                                </label>
+
+                                <input type="text"
+                                       id="brand"
+                                       name="brand"
+                                       class="form-control"
+                                       placeholder="e.g. Gucci"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="itemCategory"
+                                       class="form-label">
+                                    Category
+                                </label>
+
+                                <select id="itemCategory"
+                                        name="category"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Select category
+                                    </option>
+
+                                    <option>Handbags</option>
+                                    <option>Footwear</option>
+                                    <option>Accessories</option>
+                                    <option>Clothing</option>
+                                    <option>Other</option>
+
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="condition"
+                                       class="form-label">
+                                    Item Condition
+                                </label>
+
+                                <select id="condition"
+                                        name="condition"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Select condition
+                                    </option>
+
+                                    <option>Like New</option>
+                                    <option>Excellent</option>
+                                    <option>Very Good</option>
+                                    <option>Good</option>
+                                    <option>Fair</option>
+
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="description"
+                                       class="form-label">
+                                    Item Description
+                                </label>
+
+                                <textarea id="description"
+                                          name="description"
+                                          class="form-control"
+                                          rows="4"
+                                          placeholder="Describe your item, its age and any signs of wear."
+                                          required></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="itemPhoto"
+                                       class="form-label">
+                                    Item Photograph
+                                </label>
+
+                                <input type="file"
+                                       id="itemPhoto"
+                                       class="form-control"
+                                       accept="image/jpeg,image/png,image/webp"
+                                       required>
+
+                                <small class="form-text">
+                                    Accepted formats: JPG, PNG and WebP.
+                                </small>
+
+                                <img id="photoPreview"
+                                     class="photo-preview"
+                                     alt="Selected item photograph"
+                                     hidden>
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <button type="button"
+                                        class="primary-button"
+                                        onclick="previewEnquiry(this.form)">
+                                    Submit Enquiry
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <p class="form-message mt-3"
+                           role="status" hidden></p>
+
+                    </form>
+
+                    <p class="demo-note mt-4">
+                        This is an enquiry form preview.
+                        Information and photographs are not
+                        submitted or stored at this stage.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

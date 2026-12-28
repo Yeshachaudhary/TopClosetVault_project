@@ -1,0 +1,95 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Customer Support | TopClosetVault{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <span class="eyebrow">CUSTOMER CARE</span>
+    <h1>Customer Support</h1>
+    <p>Find answers to frequently asked questions.</p>
+</section>
+
+<section class="section-space">
+    <div class="container narrow-content">
+
+        <div class="accordion" id="supportFaq">
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faqOne"
+                            aria-expanded="true"
+                            aria-controls="faqOne">
+                        How does consignment work?
+                    </button>
+                </h2>
+
+                <div id="faqOne" class="accordion-collapse collapse show"
+                     data-bs-parent="#supportFaq">
+                    <div class="accordion-body">
+                        Sellers submit their items for review,
+                        authentication and valuation before listing.
+                        <a href="{% url 'consignment' %}">Learn more.</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faqTwo"
+                            aria-expanded="false"
+                            aria-controls="faqTwo">
+                        How are products authenticated?
+                    </button>
+                </h2>
+
+                <div id="faqTwo" class="accordion-collapse collapse"
+                     data-bs-parent="#supportFaq">
+                    <div class="accordion-body">
+                        The platform is designed to include an
+                        authenticity review before eligible items
+                        are approved for resale.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faqThree"
+                            aria-expanded="false"
+                            aria-controls="faqThree">
+                        How can I track my order?
+                    </button>
+                </h2>
+
+                <div id="faqThree" class="accordion-collapse collapse"
+                     data-bs-parent="#supportFaq">
+                    <div class="accordion-body">
+                        Order tracking will be available through
+                        customer accounts once the order management
+                        module is launched.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+            <h3>Still have a question?</h3>
+
+            <a href="{% url 'contact' %}" class="primary-button">
+                Contact Us
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

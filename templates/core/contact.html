@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact | TopClosetVault{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <span class="eyebrow">GET IN TOUCH</span>
+    <h1>Contact Us</h1>
+    <p>We would love to hear from you.</p>
+</section>
+
+<section class="section-space">
+    <div class="container">
+        <div class="row g-5">
+
+            <div class="col-md-6">
+                <h2>How can we help?</h2>
+
+                <p>
+                    Have a question about shopping, authentication
+                    or selling an item? Explore our support section
+                    for more information.
+                </p>
+
+                <a href="{% url 'support' %}" class="primary-button">
+                    Customer Support
+                </a>
+            </div>
+
+            <div class="col-md-6">
+                <div class="information-box">
+
+                    <h4>General Enquiries</h4>
+                    <p>Official contact details will be available soon.</p>
+
+                    <hr>
+
+                    <h4>Consignment Enquiries</h4>
+                    <p>Interested in selling a designer piece?</p>
+
+                    <a href="{% url 'consignment_enquiry' %}">
+                        Start an enquiry
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

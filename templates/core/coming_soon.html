@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} | TopClosetVault{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <span class="eyebrow">COMING SOON</span>
+    <h1>{{ page_title }}</h1>
+</section>
+
+<section class="section-space text-center">
+    <div class="container">
+
+        <h2>Something special is on its way.</h2>
+
+        <p>This section is currently under development.</p>
+
+        <a href="{% url 'home' %}" class="primary-button">
+            Back to Home
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

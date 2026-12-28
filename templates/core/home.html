@@ -1,34 +1,252 @@
+
+{% extends 'base.html' %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+{% block title %}TopClosetVault | Pre-Owned Luxury{% endblock %}
 
-    <title>TopClosetVault</title>
+{% block content %}
 
-    <link rel="stylesheet"
-          href="{% static 'css/style.css' %}">
-</head>
+<section class="hero">
+    <div class="row g-0 align-items-center">
 
-<body>
+        <div class="col-lg-6">
+            <div class="hero-content">
+                <span class="eyebrow">THE ART OF REWEARING</span>
 
-    <header>
-        <h1>TopClosetVault</h1>
-    </header>
+                <h1>Luxury worth keeping.</h1>
 
-    <main>
-        <h2>Welcome to TopClosetVault</h2>
+                <p>
+                    Discover timeless designer pieces with a story
+                    of their own. A considered approach to buying
+                    and selling pre-owned fashion.
+                </p>
 
-        <p>
-            Your platform for luxury fashion,
-            authenticated products and consignment.
+                <a href="{% url 'shop' %}" class="primary-button">
+                    Explore the Collection
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <img src="{% static 'images/hero.jpg' %}"
+                 class="hero-image"
+                 alt="Luxury leather handbag">
+        </div>
+
+    </div>
+</section>
+
+<section class="trust-strip">
+    <div class="container">
+        <div class="row text-center g-4">
+
+            <div class="col-md-4">
+                <i class="bi bi-patch-check"></i>
+                <h6>Authenticity Focused</h6>
+            </div>
+
+            <div class="col-md-4">
+                <i class="bi bi-gem"></i>
+                <h6>Curated Luxury</h6>
+            </div>
+
+            <div class="col-md-4">
+                <i class="bi bi-arrow-repeat"></i>
+                <h6>Considered Fashion</h6>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="section-space">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">DISCOVER YOUR NEXT FAVOURITE</span>
+            <h2>The Curated Edit</h2>
+            <p>A selection of timeless fashion essentials.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <a href="{% url 'shop' %}?category=handbags"
+                   class="collection-card">
+
+                    <img src="{% static 'images/category-handbags.jpg' %}"
+                         alt="Designer handbags" loading="lazy">
+
+                    <div class="collection-info">
+                        <h4>Handbags</h4>
+                        <span>Explore <i class="bi bi-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{% url 'shop' %}?category=footwear"
+                   class="collection-card">
+
+                    <img src="{% static 'images/category-footwear.jpg' %}"
+                         alt="Designer footwear" loading="lazy">
+
+                    <div class="collection-info">
+                        <h4>Footwear</h4>
+                        <span>Explore <i class="bi bi-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="{% url 'shop' %}?category=accessories"
+                   class="collection-card">
+
+                    <img src="{% static 'images/category-accessories.jpg' %}"
+                         alt="Luxury accessories" loading="lazy">
+
+                    <div class="collection-info">
+                        <h4>Accessories</h4>
+                        <span>Explore <i class="bi bi-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Featured Products -->
+
+<section class="section-space featured-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">
+                THE TOPCLOSETVAULT EDIT
+            </span>
+
+            <h2>Featured Pieces</h2>
+
+            <p>
+                A selection of timeless pieces worth discovering.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for product in featured_products %}
+
+            <div class="col-sm-6 col-lg-4">
+
+                <article class="product-card">
+
+                    <a href="{% url 'shop' %}?category={{ product.category }}">
+
+                        <div class="product-image">
+
+                            <img src="{% static product.image %}"
+                                 alt="{{ product.name }}"
+                                 loading="lazy">
+
+                            <span class="product-tag">
+                                Pre-Owned
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                    <div class="product-details">
+
+                        <span class="product-category">
+                            {{ product.category|title }}
+                        </span>
+
+                        <h4>{{ product.name }}</h4>
+
+                        <p class="product-condition">
+                            Condition: {{ product.condition }}
+                        </p>
+
+                        <p class="product-price">
+                            ₹{{ product.price }}
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="text-center mt-5">
+
+            <a href="{% url 'shop' %}"
+               class="primary-button">
+
+                Explore All Products
+
+                <i class="bi bi-arrow-right ms-2"></i>
+
+            </a>
+
+        </div>
+
+        <p class="demo-note mt-3">
+            Sample collection for demonstration purposes.
         </p>
-    </main>
 
-    <script src="{% static 'js/main.js' %}"></script>
+    </div>
 
-</body>
-</html>
+</section>
+
+<section class="section-space bg-ivory">
+    <div class="container text-center">
+
+        <span class="eyebrow">SELL WITH US</span>
+        <h2>Give your wardrobe a second life.</h2>
+
+        <p class="section-description">
+            Make room for something new by consigning the
+            designer pieces you no longer wear.
+        </p>
+
+        <div class="row g-4 my-4">
+
+            <div class="col-md-4">
+                <span class="step-number">01</span>
+                <h4>Submit your item</h4>
+                <p>Share photographs and details of your piece.</p>
+            </div>
+
+            <div class="col-md-4">
+                <span class="step-number">02</span>
+                <h4>Review and valuation</h4>
+                <p>Your item is reviewed for authenticity and value.</p>
+            </div>
+
+            <div class="col-md-4">
+                <span class="step-number">03</span>
+                <h4>Find a new owner</h4>
+                <p>Approved items are prepared for resale.</p>
+            </div>
+
+        </div>
+
+        <a href="{% url 'consignment' %}" class="primary-button">
+            How Consignment Works
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+
+{% extends 'base.html' %}
+
+{% block title %}About Us | TopClosetVault{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <span class="eyebrow">OUR STORY</span>
+    <h1>About TopClosetVault</h1>
+    <p>Good fashion deserves more than one life.</p>
+</section>
+
+<section class="section-space">
+    <div class="container narrow-content">
+
+        <h2>A different approach to luxury</h2>
+
+        <p>
+            TopClosetVault is a platform designed to bring together
+            people who appreciate designer fashion and timeless style.
+            Our focus is on making pre-owned luxury easier to discover,
+            buy and sell.
+        </p>
+
+        <p>
+            We believe that a well-made handbag, a favourite pair
+            of shoes or a classic accessory can remain valuable
+            long after its first purchase.
+        </p>
+
+        <h2 class="mt-5">What matters to us</h2>
+
+        <p>
+            Authenticity, transparency and thoughtful consumption
+            are at the centre of our approach. Our goal is to
+            create a reliable experience for buyers and sellers.
+        </p>
+
+        <a href="{% url 'shop' %}" class="primary-button mt-3">
+            Discover the Collection
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

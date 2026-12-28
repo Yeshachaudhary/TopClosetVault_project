@@ -1,0 +1,75 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Consignment | TopClosetVault{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <span class="eyebrow">SELL WITH US</span>
+    <h1>How Consignment Works</h1>
+    <p>A second home for the pieces you once loved.</p>
+</section>
+
+<section class="section-space">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="information-box">
+                    <span class="step-number">01</span>
+                    <h3>Submit your item</h3>
+                    <p>
+                        Provide the brand, condition, photographs
+                        and other details of your designer item.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="information-box">
+                    <span class="step-number">02</span>
+                    <h3>Authentication</h3>
+                    <p>
+                        Submitted items are reviewed before being
+                        approved for the platform.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="information-box">
+                    <span class="step-number">03</span>
+                    <h3>Valuation</h3>
+                    <p>
+                        An estimated resale value is determined
+                        based on brand, condition and demand.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="information-box">
+                    <span class="step-number">04</span>
+                    <h3>Listing and sale</h3>
+                    <p>
+                        Approved items can be listed for sale
+                        according to the agreed consignment terms.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{% url 'consignment_enquiry' %}"
+               class="primary-button">
+                Start Your Consignment
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
